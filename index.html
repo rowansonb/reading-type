@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>독서 캐릭터 테스트</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+/* VOICE playful test-app, the kind you screenshot to a group chat
+   IDEA little book creatures: every reading type is a book with a face and one prop
+   PICTURE the 8 book buddies on a shelf at start; your buddy huge on the result
+   COLOUR butter ground, ink navy, each buddy owns one candy colour that floods its result
+   TYPE Jua (round display) + Gowun Dodum (soft body)
+   LAYOUT one phone-width column (max 460px) centred on a full-bleed colour field */
+:root{color-scheme:light;--bg:#ffe27a;--ink:#24264a;--soft:#6b6d8f;--card:#ffffff;--line:#eceaf4;--pill:#f6f4fb}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.65 "Gowun Dodum","Noto Sans KR",system-ui,sans-serif;overflow-x:clip;transition:background .4s}
+.wrap{max-width:460px;margin:0 auto;padding:22px 16px 48px}
+.d{font-family:Jua,"Noto Sans KR",sans-serif;font-weight:400;letter-spacing:-.01em;line-height:1.15;margin:0}
+p{margin:0}
+.panel{background:var(--card);border-radius:28px;padding:26px 22px;box-shadow:0 6px 0 rgba(36,38,74,.12)}
+.chip{display:inline-block;background:var(--ink);color:#fff;font-size:14px;border-radius:99px;padding:4px 12px}
+h1.d{font-size:clamp(34px,9vw,44px);margin:14px 0 10px}
+.sub{color:var(--soft);font-size:16px}
+.stage{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px 6px;margin:22px 0 6px;padding:10px 4px 0;border-bottom:10px solid #e0b25a;border-radius:0 0 6px 6px}
+.stage svg{width:100%;height:auto;display:block}
+.bob{animation:bob 2.4s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes bob{50%{transform:translateY(-5px)}}
+@media (prefers-reduced-motion:reduce){.bob,.pop{animation:none!important}}
+.facts{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:18px 0}
+.facts span{background:var(--pill);border-radius:99px;padding:6px 14px;font-size:14px}
+.btn{appearance:none;border:0;font:inherit;font-family:Jua,sans-serif;font-size:20px;min-height:58px;width:100%;border-radius:18px;background:var(--ink);color:#fff;cursor:pointer;box-shadow:0 5px 0 rgba(0,0,0,.25)}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.btn:focus-visible,.opt:focus-visible,.lnk:focus-visible,.ty:focus-visible{outline:3px solid #ff5e8a;outline-offset:3px}
+.lnk{appearance:none;background:none;border:0;font:inherit;color:var(--soft);min-height:44px;padding:0 6px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.cnt{font-family:Jua,sans-serif;font-size:18px}
+.road{position:relative;height:14px;background:rgba(36,38,74,.12);border-radius:99px;margin:44px 0 30px}
+.road span{position:absolute;inset:0 auto 0 0;background:var(--ink);border-radius:99px;transition:width .35s}
+.road svg{position:absolute;top:-30px;width:38px;height:auto;transition:left .35s;margin-left:-19px}
+.q{font-size:clamp(25px,6.6vw,30px);min-height:2.4em;margin-bottom:22px;text-align:center}
+.opt{display:block;width:100%;appearance:none;font:inherit;font-size:17px;color:var(--ink);background:var(--card);border:0;border-radius:20px;padding:20px;margin-bottom:12px;cursor:pointer;box-shadow:0 5px 0 rgba(36,38,74,.14);text-align:center;line-height:1.45;transition:transform .12s}
+.opt:hover{transform:translateY(-2px)}
+.opt.on{background:var(--ink);color:#fff}
+.res{text-align:center}
+.pop{animation:pop .6s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+.big{width:min(68%,250px);height:auto;display:block;margin:6px auto 0}
+.res .kick{font-size:16px;margin-top:4px}
+.res h2.d{font-size:clamp(40px,11vw,54px);margin:4px 0 12px}
+.tags{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-bottom:16px}
+.tags span{background:rgba(255,255,255,.7);border-radius:99px;padding:4px 12px;font-size:14px}
+.one{font-size:17px;padding:0 6px}
+.sec{margin-top:16px;text-align:left}
+.sec h3.d{font-size:22px;margin-bottom:12px}
+.chk{list-style:none;margin:0;padding:0}
+.chk li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;padding:9px 0;border-bottom:1px dashed var(--line)}
+.chk li:last-child{border:0}
+.chk b{width:24px;height:24px;border-radius:8px;background:var(--c);color:#fff;display:grid;place-items:center;font-size:14px;margin-top:2px}
+.ax{margin-bottom:14px}
+.ax .lb{display:flex;justify-content:space-between;font-size:15px;margin-bottom:5px}
+.ax .lb b{font-family:Jua,sans-serif;font-weight:400;font-size:17px}
+.trk{height:16px;border-radius:99px;background:var(--pill);overflow:hidden}
+.trk span{display:block;height:100%;border-radius:99px;background:var(--c)}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.mate{background:var(--pill);border-radius:20px;padding:12px 10px 14px;text-align:center}
+.mate svg{width:72px;height:auto}
+.mate small{display:block;color:var(--soft);font-size:13px}
+.mate b{font-family:Jua,sans-serif;font-weight:400;font-size:19px}
+.bk{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--line)}
+.bk:last-child{border:0}
+.bk i{height:52px;border-radius:4px 8px 8px 4px;background:var(--c);box-shadow:inset 5px 0 0 rgba(0,0,0,.15)}
+.bk b{display:block;font-family:Jua,sans-serif;font-weight:400;font-size:18px;line-height:1.3}
+.bk span{color:var(--soft);font-size:14px}
+.acts{display:grid;gap:10px;margin-top:18px}
+.btn.alt{background:#fff;color:var(--ink)}
+.toast{font-size:14px;min-height:1.6em;margin-top:8px;text-align:center}
+.all{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.ty{appearance:none;border:0;background:none;font:inherit;cursor:pointer;padding:6px 2px;border-radius:14px;color:var(--ink);font-size:13px;line-height:1.3}
+.ty svg{width:100%;height:auto;display:block}
+.ty.me{background:var(--pill)}
+.mate.ty svg{width:84px;margin:0 auto}
+#quiz{padding-top:8vh}
+.foot{font-size:13px;text-align:center;margin-top:28px;opacity:.75}
+[hidden]{display:none!important}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-375LXNYFR0"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-375LXNYFR0');</script>
+</head>
+<body>
+<main class="wrap">
+
+<section id="start" class="panel" style="text-align:center">
+  <span class="chip">12문항 · 2분</span>
+  <h1 class="d">나는 어떤<br>책벌레일까?</h1>
+  <p class="sub">고르고, 읽고, 남기는 습관으로 찾는<br>나의 독서 캐릭터</p>
+  <div class="stage" id="shelf" aria-hidden="true"></div>
+  <div class="facts"><span>8가지 캐릭터</span><span>찰떡궁합</span><span>추천 책</span></div>
+  <button class="btn" id="go">테스트 시작!</button>
+</section>
+
+<section id="quiz" hidden>
+  <div class="top"><span class="cnt" id="qn"></span><button class="lnk" id="back">이전으로</button></div>
+  <div class="road"><span id="prog"></span><svg id="walker" viewBox="0 0 130 130" aria-hidden="true"></svg></div>
+  <p class="q d" id="qt"></p>
+  <div id="opts"></div>
+  <div style="text-align:center"><button class="lnk" id="quit">처음으로</button></div>
+</section>
+
+<section id="result" hidden></section>
+
+<p class="foot">BOKDAK 독서 캐릭터 테스트 · 재미로 보는 테스트예요</p>
+</main>
+
+<script>
+{
+const AX=[
+ {k:'pick',a:'끌림',b:'탐색',da:'표지·제목·첫 문장에 반해서 고름',db:'리뷰·평점·추천을 찾아보고 고름'},
+ {k:'read',a:'몰입',b:'유랑',da:'한 권을 끝까지 파고듦',db:'여러 권을 동시에, 기분 따라 갈아탐'},
+ {k:'keep',a:'기록',b:'여운',da:'밑줄·메모·기록으로 남김',db:'느낌으로만 마음에 남김'}
+];
+const Q=[
+ {x:0,t:'서점에 들어갔다. 제일 먼저 하는 건?',a:'표지 예쁜 신간 매대로 직진한다',b:'미리 찜해 둔 책 위치부터 검색한다'},
+ {x:0,t:'책을 사기 전에 리뷰는?',a:'안 본다. 첫 문장이 좋으면 산다',b:'별점이랑 한줄평 최소 다섯 개는 본다'},
+ {x:1,t:'지금 읽고 있는 책은 몇 권?',a:'딱 한 권. 이거 끝나야 다음 거',b:'침대에 두 권, 가방에 한 권, 전자책에 또…'},
+ {x:2,t:'마음에 드는 문장을 발견했다',a:'바로 밑줄 긋거나 캡처한다',b:'속으로 한 번 곱씹고 넘어간다'},
+ {x:0,t:'제목이 "새벽 세 시의 고백" 같은 감성일 때',a:'일단 손이 간다',b:'이런 제목일수록 한 번 의심한다'},
+ {x:1,t:'솔직히 재미없는 책을 100쪽째 읽는 중',a:'그래도 산 책인데 끝은 봐야지',b:'미련 없이 덮고 다른 책을 편다'},
+ {x:2,t:'책 모서리 상태는?',a:'접힌 자국이나 인덱스 스티커로 가득',b:'산 날처럼 깨끗하다'},
+ {x:0,t:'친구가 "이 책 진짜 좋아"라고 했다',a:'다음 날이면 이미 장바구니에 있다',b:'그 친구 취향이 나랑 맞는지부터 따진다'},
+ {x:1,t:'주말 오후 세 시간이 통째로 생겼다',a:'한 권 끝장낸다',b:'이 책 저 책 조금씩 맛본다'},
+ {x:2,t:'다 읽은 책은 어떻게 돼?',a:'앱이나 노트에 기록하고 별점까지 남긴다',b:'좋았다는 느낌만 남고 책장으로 간다'},
+ {x:1,t:'책을 다 읽은 직후',a:'여운 때문에 한동안 다음 책을 못 편다',b:'바로 다음 책을 펼친다'},
+ {x:2,t:'누가 "그 책 어땠어?"라고 물으면',a:'인상 깊은 구절을 바로 찾아서 보여준다',b:'"음… 좋았어. 분위기가 좀…" 하고 말끝을 흐린다'}
+];
+const T={
+ '끌몰기':{n:'새벽 필사가',c:'#2340b0',ic:'pen',one:'한눈에 반한 책을 끝까지 읽고, 좋은 문장은 손으로 옮겨 적어야 직성이 풀리는 사람.',
+  me:['책은 표지를 보고 샀지만 읽는 태도는 누구보다 진지해요','좋은 문장을 만나면 노트를 꺼내 그대로 따라 써요','"이 책 왜 샀어?"라는 질문에는 "그냥 느낌이 왔어"라고 답해요','완독한 책은 메모와 밑줄 때문에 두께가 조금 늘어나 있어요','한 번 꽂힌 작가의 책은 하나씩 다 모으게 돼요','새벽에 읽다가 마음에 남은 문장을 메모장에 적어 두고 잠들어요'],
+  club:'발제문을 제일 꼼꼼하게 써 오고, "저 이 부분 필사해 왔는데요"로 대화를 열어요.',
+  shelf:'작가별로 정리돼 있고, 사이사이 포스트잇이 삐져나와 있어요.',
+  good:'끌유기',bad:'탐유여',
+  books:[['시와 산책','한정원','천천히 따라 적고 싶은 산문'],['작별하지 않는다','한강','한 문장씩 오래 머물게 되는 소설'],['아무튼, 메모','정혜윤','기록하는 사람을 위한 기록 이야기']]},
+ '끌몰여':{n:'책 속 실종자',c:'#7a3fc4',ic:'moon',one:'펼치는 순간 사라지는 사람. 밤새 다 읽고 아침에 멍하니 여운에 잠겨요.',
+  me:['"한 챕터만 읽고 자야지" 했는데 정신 차려 보니 새벽 네 시예요','책을 읽을 때는 누가 불러도 잘 안 들려요','다 읽고 나면 리뷰보다 한숨이 먼저 나와요','줄거리는 기억 안 나도 그때의 공기는 생생하게 기억나요','충동적으로 집은 책이 인생 책이 된 적이 꼭 있어요','기록하려고 앱을 깔았지만 세 권째에서 멈췄어요'],
+  club:'말수는 적은데 한마디 할 때 다들 "아…" 하게 되는 사람이에요.',
+  shelf:'다 읽은 책만 꽂혀 있어요. 안 읽은 책이 별로 없어요.',
+  good:'탐몰여',bad:'탐유기',
+  books:[['아몬드','손원평','한 번 펼치면 멈출 수 없는 소설'],['프로젝트 헤일메리','앤디 위어','밤샘 독서 보장'],['파친코','이민진','길게 빠져 있을 세계가 필요할 때']]},
+ '끌유기':{n:'문장 채집가',c:'#e2602b',ic:'leaf',one:'여러 책을 오가며 반짝이는 문장만 쏙쏙 골라 담는 사람. 사진첩의 절반이 책 페이지 캡처예요.',
+  me:['휴대폰 사진첩에 책 페이지 캡처가 수백 장 있어요','어느 책에서 본 문장인지는 기억 안 나는데 문장 자체는 외우고 있어요','동시에 펼쳐 둔 책이 늘 서너 권이에요','인스타 스토리에 책 문장을 올린 적이 있어요','완독률은 낮지만 건진 문장 수는 1등이에요','좋은 문장을 친구에게 카톡으로 보내요'],
+  club:'"이 문장 좀 들어 봐" 하면서 분위기를 띄우는 사람이에요.',
+  shelf:'반쯤 읽은 책이 여기저기 흩어져 있고, 메모 앱은 문장으로 가득해요.',
+  good:'끌몰기',bad:'탐몰여',
+  books:[['마음사전','김소연','단어 하나하나가 채집감'],['우리가 빛의 속도로 갈 수 없다면','김초엽','단편이라 오가며 읽기 좋아요'],['어떤 어른','김소영','밑줄 긋고 싶은 문장이 많은 에세이']]},
+ '끌유여':{n:'표지 사냥꾼',c:'#d6336c',ic:'arrow',one:'예쁜 책을 보면 일단 데려와야 하는 사람. 안 읽은 책 탑은 높지만 그 탑마저 사랑해요.',
+  me:['책장에 아직 안 읽은 책이 읽은 책보다 많아요','서점에 가면 원래 사려던 책 말고 다른 책을 들고 나와요','책을 사는 순간이 읽는 순간만큼 설레요','펼쳐 둔 책 위에 새 책이 또 쌓여요','"언젠가 읽을 거야"가 입버릇이에요','책 사진이 예쁘게 나오는 각도를 알아요'],
+  club:'새 책 소식을 제일 먼저 가져오는 트렌드 담당이에요.',
+  shelf:'인테리어 소품처럼 예뻐요. 비닐을 안 뜯은 책도 몇 권 있어요.',
+  good:'탐유여',bad:'탐몰기',
+  books:[['이처럼 사소한 것들','클레어 키건','얇아서 사면 바로 읽게 되는 책'],['긴긴밤','루리','짧고 강렬한 그림 소설'],['달러구트 꿈 백화점','이미예','가볍게 빠져드는 판타지']]},
+ '탐몰기':{n:'도서관 사서',c:'#0f7b6c',ic:'stamp',one:'신중하게 고르고, 끝까지 읽고, 정확하게 기록하는 사람. 독서 기록 앱의 모범 사용자예요.',
+  me:['읽은 책 목록이 연도별로 정리돼 있어요','책을 고르기 전에 목차부터 확인해요','별점을 줄 때 0.5점 단위로 고민해요','"올해 몇 권 읽었어?"에 정확한 숫자로 답할 수 있어요','시작한 책은 웬만하면 끝까지 읽어요','후기를 쓸 때 인상 깊은 쪽수까지 적어 둬요'],
+  club:'진행을 맡으면 시간 배분이 완벽해요. 모임이 굴러가는 건 이 사람 덕분이에요.',
+  shelf:'분야별, 작가별로 정확하게 정리돼 있어요.',
+  good:'탐유기',bad:'끌유여',
+  books:[['사피엔스','유발 하라리','끝까지 읽고 정리할 맛이 나는 책'],['물고기는 존재하지 않는다','룰루 밀러','기록하고 싶어지는 논픽션'],['소년이 온다','한강','오래 붙잡고 읽을 소설']]},
+ '탐몰여':{n:'조용한 등대지기',c:'#1d5f8a',ic:'light',one:'오래 고르고, 깊이 읽고, 아무에게도 말하지 않고 마음속에 오래 켜 두는 사람.',
+  me:['책 한 권을 고르는 데 서점에서 한 시간을 써요','읽은 책 수는 적어도 한 권 한 권을 오래 기억해요','좋았던 책은 몇 년 뒤에 다시 읽어요','기록은 안 하지만 그 책을 읽던 계절은 기억해요','남들이 다 읽는 책보다 나만 아는 책이 좋아요','책 얘기를 하다 보면 의외로 말이 길어져요'],
+  club:'평소엔 듣기만 하다가 마지막에 모임 전체를 정리하는 한마디를 해요.',
+  shelf:'책 수는 적은데 다 아끼는 책이에요. 같은 책이 두 권 있기도 해요.',
+  good:'끌몰여',bad:'끌유기',
+  books:[['스토너','존 윌리엄스','조용히 오래 남는 소설'],['모순','양귀자','곱씹을수록 다르게 읽히는 책'],['데미안','헤르만 헤세','다시 읽을 때마다 새로운 책']]},
+ '탐유기':{n:'책 탐정',c:'#3b5b1f',ic:'glass',one:'궁금한 게 생기면 관련 책을 줄줄이 쌓아 놓고 교차 검증하는 사람. 독서가 곧 조사예요.',
+  me:['한 주제에 꽂히면 관련 책을 다섯 권씩 빌려 와요','책 A에서 본 내용을 책 B에서 확인하면 짜릿해요','노트 앱에 주제별 폴더가 있어요','"근데 그거 출처가 어디야?"를 자주 물어요','소설보다 논픽션 비율이 높아요','읽다가 궁금한 게 생기면 바로 검색해서 또 다른 책을 찾아요'],
+  club:'"제가 다른 책에서 봤는데요"로 대화를 넓히는 사람이에요.',
+  shelf:'주제별로 묶여 있고, 책 사이사이 메모지가 끼워져 있어요.',
+  good:'탐몰기',bad:'끌몰여',
+  books:[['팩트풀니스','한스 로슬링','근거를 따지는 사람을 위한 책'],['도둑맞은 집중력','요한 하리','다른 책으로 꼬리를 무는 책'],['코스모스','칼 세이건','파고들수록 끝이 없는 책']]},
+ '탐유여':{n:'서점 산책자',c:'#b8860b',ic:'foot',one:'찜 목록은 끝이 없고 서점 구경이 취미인 사람. 읽는 것만큼 책 사이를 걷는 걸 좋아해요.',
+  me:['장바구니와 찜 목록에 책이 수백 권이에요','여행지에서 꼭 동네 서점을 찾아가요','책 소개 영상이나 북튜브를 보는 것도 독서라고 생각해요','여러 책을 조금씩 읽어서 아는 책은 많은데 완독한 책은 적어요','추천해 달라고 하면 리스트를 바로 뽑아 줄 수 있어요','서점에 들어서면 그날 기분이 좋아져요'],
+  club:'"다음엔 이 책 어때요?" 하고 책을 고르는 역할을 맡게 돼요.',
+  shelf:'다양한 장르가 골고루 있고, 서점 책갈피도 종류별로 모여 있어요.',
+  good:'끌유여',bad:'끌몰기',
+  books:[['어서 오세요, 휴남동 서점입니다','황보름','서점을 좋아하는 사람의 소설'],['섬에 있는 서점','개브리얼 제빈','책 사이를 걷는 이야기'],['여행의 이유','김영하','서점처럼 천천히 걷는 산문']]}
+};
+
+const TAG={'끌몰기':['#표지에반함','#필사노트','#완독러'],'끌몰여':['#새벽4시','#밤샘독서','#여운중독'],'끌유기':['#캡처장인','#동시에4권','#문장수집'],'끌유여':['#안읽은책탑','#표지는못참지','#언젠가읽음'],'탐몰기':['#별점0.5단위','#연간독서목록','#완독필수'],'탐몰여':['#한권을오래','#다시읽기','#나만아는책'],'탐유기':['#교차검증','#주제파기','#출처어디'],'탐유여':['#찜목록300권','#동네서점투어','#추천봇']};
+const PROP={
+ pen:'<path d="M92 34 L104 22 L110 28 L98 40Z" fill="#ffd166" stroke="#24264a" stroke-width="3" stroke-linejoin="round"/><path d="M98 40 L92 34 L86 46Z" fill="#24264a"/>',
+ moon:'<path d="M30 22 C40 6 70 4 86 18 L60 30Z" fill="#ffd166" stroke="#24264a" stroke-width="3" stroke-linejoin="round"/><circle cx="88" cy="18" r="6" fill="#fff" stroke="#24264a" stroke-width="3"/><path d="M98 50 a8 8 0 1 0 10 10 a6 6 0 1 1 -10 -10Z" fill="#ffd166"/>',
+ leaf:'<path d="M100 78 L112 30" stroke="#24264a" stroke-width="4" stroke-linecap="round"/><ellipse cx="112" cy="22" rx="12" ry="10" fill="#fff" stroke="#24264a" stroke-width="3"/><path d="M104 18 L120 26 M106 28 L118 16" stroke="#24264a" stroke-width="1.5" opacity=".5"/>',
+ arrow:'<path d="M96 70 h22 l-3 30 h-16Z" fill="#ffd166" stroke="#24264a" stroke-width="3" stroke-linejoin="round"/><path d="M101 70 q6 -12 12 0" fill="none" stroke="#24264a" stroke-width="3"/><path d="M50 8 l5 9 10 1 -7 7 2 10 -10 -5 -9 5 2 -10 -7 -7 10 -1Z" fill="#ffd166" stroke="#24264a" stroke-width="2.5" stroke-linejoin="round"/>',
+ stamp:'<circle cx="44" cy="62" r="10" fill="none" stroke="#24264a" stroke-width="3"/><circle cx="72" cy="62" r="10" fill="none" stroke="#24264a" stroke-width="3"/><path d="M54 62 h8" stroke="#24264a" stroke-width="3"/><rect x="96" y="76" width="18" height="12" rx="3" fill="#ff5e8a" stroke="#24264a" stroke-width="3"/><rect x="101" y="62" width="8" height="14" rx="3" fill="#ffd166" stroke="#24264a" stroke-width="3"/>',
+ light:'<rect x="100" y="66" width="16" height="22" rx="4" fill="#ffd166" stroke="#24264a" stroke-width="3"/><path d="M104 66 q4 -10 8 0" fill="none" stroke="#24264a" stroke-width="3"/><circle cx="108" cy="77" r="4" fill="#fff"/><path d="M28 30 q30 -24 60 0" fill="none" stroke="#24264a" stroke-width="3"/><circle cx="58" cy="10" r="5" fill="#ff5e8a" stroke="#24264a" stroke-width="2.5"/>',
+ glass:'<path d="M30 26 L58 8 L86 26Z" fill="#8a6a45" stroke="#24264a" stroke-width="3" stroke-linejoin="round"/><circle cx="106" cy="66" r="11" fill="#e9f6ff" stroke="#24264a" stroke-width="4"/><path d="M98 76 L90 88" stroke="#24264a" stroke-width="5" stroke-linecap="round"/>',
+ foot:'<path d="M32 84 q26 10 54 0 v8 q-27 10 -54 0Z" fill="#ff5e8a" stroke="#24264a" stroke-width="3" stroke-linejoin="round"/><path d="M78 88 l6 18 8 -4 -6 -16" fill="#ff5e8a" stroke="#24264a" stroke-width="3" stroke-linejoin="round"/>'
+};
+const ICN={pen:'pen',moon:'moon',leaf:'leaf',arrow:'arrow',stamp:'stamp',light:'light',glass:'glass',foot:'foot'};
+const buddy=(k,cls='')=>{const t=T[k];const sleepy=t.ic==='moon';return `<svg class="${cls}" viewBox="0 0 130 130" aria-hidden="true"><ellipse cx="62" cy="122" rx="38" ry="6" fill="rgba(36,38,74,.15)"/><rect x="26" y="22" width="74" height="96" rx="14" fill="#fff" stroke="#24264a" stroke-width="3.5"/><rect x="20" y="18" width="74" height="96" rx="14" fill="${t.c}" stroke="#24264a" stroke-width="3.5"/><rect x="20" y="18" width="13" height="96" rx="6" fill="rgba(0,0,0,.16)"/><path d="M33 100 h48" stroke="rgba(255,255,255,.45)" stroke-width="4" stroke-linecap="round"/>${sleepy?'<path d="M44 58 q6 5 12 0 M66 58 q6 5 12 0" fill="none" stroke="#24264a" stroke-width="3.5" stroke-linecap="round"/>':'<circle cx="50" cy="58" r="5.5" fill="#24264a"/><circle cx="72" cy="58" r="5.5" fill="#24264a"/><circle cx="52" cy="56" r="1.8" fill="#fff"/><circle cx="74" cy="56" r="1.8" fill="#fff"/>'}<ellipse cx="42" cy="70" rx="6" ry="3.5" fill="#ff8fb0" opacity=".85"/><ellipse cx="80" cy="70" rx="6" ry="3.5" fill="#ff8fb0" opacity=".85"/><path d="M55 70 q6 6 12 0" fill="none" stroke="#24264a" stroke-width="3" stroke-linecap="round"/>${PROP[t.ic]}</svg>`};
+const $=id=>document.getElementById(id);
+const ev=(n,p)=>{try{window.gtag&&gtag('event',n,p||{})}catch(e){}};
+const keys=Object.keys(T);
+let i=0,ans=[],myCode=null,mySc=null;
+
+$('shelf').innerHTML=keys.map((k,n)=>`<div class="bob" style="animation-delay:${n*.3}s">${buddy(k)}</div>`).join('');
+const setBg=c=>document.body.style.background=c||'';
+const show=s=>{for(const id of ['start','quiz','result'])$(id).hidden=id!==s;window.scrollTo(0,0)};
+const draw=()=>{
+ const q=Q[i],k=keys[i%8];
+ $('qn').textContent=`${i+1} / ${Q.length}`;
+ const pct=i/Q.length*100;
+ $('prog').style.width=pct+'%';
+ const w=$('walker');w.innerHTML=buddy(k).replace(/^<svg[^>]*>|<\/svg>$/g,'');w.style.left=`calc(19px + (100% - 38px) * ${pct/100})`;
+ $('qt').textContent=q.t;
+ $('opts').innerHTML=['a','b'].map(s=>`<button class="opt${ans[i]===s?' on':''}" data-s="${s}">${q[s]}</button>`).join('');
+ $('back').style.visibility=i===0?'hidden':'visible';
+};
+const calc=()=>AX.map((ax,x)=>{
+ const qs=Q.map((q,n)=>[q,n]).filter(([q])=>q.x===x);
+ const a=qs.filter(([,n])=>ans[n]==='a').length;
+ const side=a*2>qs.length?'a':a*2<qs.length?'b':ans[qs[qs.length-1][1]];
+ return {ax,pa:Math.round(a/qs.length*100),side};
+});
+const tint=c=>`color-mix(in srgb, ${c} 38%, #fff)`;
+const res=(code,sc)=>{
+ const t=T[code],g=T[t.good],b=T[t.bad];
+ const rows=sc||AX.map((ax,x)=>({ax,pa:code[x]===ax.a[0]?75:25}));
+ setBg(tint(t.c));
+ $('result').innerHTML=`
+ <div class="res" style="--c:${t.c}">
+  <div class="pop">${buddy(code,'big bob')}</div>
+  <p class="kick">${sc?'나의 독서 캐릭터는':'독서 캐릭터'}</p>
+  <h2 class="d">${t.n}</h2>
+  <div class="tags">${TAG[code].map(x=>`<span>${x}</span>`).join('')}</div>
+  <div class="panel"><p class="one">${t.one}</p></div>
+
+  <div class="panel sec"><h3 class="d">와, 이거 완전 나잖아</h3><ul class="chk">${t.me.map(m=>`<li><b>✓</b><span>${m}</span></li>`).join('')}</ul></div>
+
+  <div class="panel sec"><h3 class="d">나의 독서 성향</h3>${rows.map(s=>`<div class="ax"><div class="lb"><span><b>${s.ax.a}</b> ${s.pa}%</span><span>${100-s.pa}% <b>${s.ax.b}</b></span></div><div class="trk"><span style="width:${s.pa}%"></span></div></div>`).join('')}</div>
+
+  <div class="panel sec"><h3 class="d">독서모임에서 나는</h3><p>${t.club}</p><h3 class="d" style="margin-top:18px">내 책장은 아마</h3><p>${t.shelf}</p></div>
+
+  <div class="panel sec"><h3 class="d">같이 읽으면?</h3><div class="pair">
+   <button class="mate ty" data-k="${t.good}">${buddy(t.good)}<small>찰떡궁합</small><b>${g.n}</b></button>
+   <button class="mate ty" data-k="${t.bad}">${buddy(t.bad)}<small>대화가 엇갈림</small><b>${b.n}</b></button>
+  </div></div>
+
+  <div class="panel sec"><h3 class="d">${t.n}에게 권하는 책</h3>${t.books.map(x=>`<div class="bk"><i></i><div><b>${x[0]}</b><span>${x[1]} · ${x[2]}</span></div></div>`).join('')}</div>
+
+  <div class="acts"><button class="btn" id="copy">결과 복사하기</button><button class="btn alt" id="again">다시 해볼래</button></div>
+  <p class="toast" id="toast" aria-live="polite"></p>
+
+  <div class="panel sec"><h3 class="d">다른 캐릭터 구경하기</h3><div class="all">${keys.map(k=>`<button class="ty${k===code?' me':''}" data-k="${k}">${buddy(k)}${T[k].n}</button>`).join('')}</div></div>
+ </div>`;
+ $('copy').onclick=async()=>{
+  const txt=`📚 나의 독서 캐릭터는 「${t.n}」\n${t.one}\n${TAG[code].join(' ')}\n\n✓ ${t.me[0]}\n✓ ${t.me[1]}\n\n찰떡궁합: ${g.n}`;
+  ev('result_copy',{character:t.n});try{await navigator.clipboard.writeText(txt);$('toast').textContent='복사 완료! 친구한테 붙여 넣어 보세요'}catch(e){$('toast').textContent='복사가 막혀 있어요. 화면을 캡처해 주세요'}
+ };
+ $('again').onclick=()=>{ev('retake');i=0;ans=[];setBg();draw();show('quiz')};
+ $('result').querySelectorAll('.ty').forEach(el=>el.onclick=()=>res(el.dataset.k,el.dataset.k===myCode?mySc:null));
+ show('result');
+};
+$('go').onclick=()=>{i=0;ans=[];draw();show('quiz');ev('test_start')};
+$('opts').onclick=e=>{
+ const bt=e.target.closest('.opt');if(!bt)return;
+ ans[i]=bt.dataset.s;bt.classList.add('on');
+ setTimeout(()=>{
+  if(i<Q.length-1){ev('question_answer',{question_no:i+1});i++;draw()}
+  else{mySc=calc();myCode=mySc.map((s,x)=>s.side==='a'?AX[x].a[0]:AX[x].b[0]).join('');res(myCode,mySc);ev('test_complete',{character:T[myCode].n})}
+ },200);
+};
+$('back').onclick=()=>{if(i>0){i--;draw()}};
+$('quit').onclick=()=>{setBg();show('start')};
+}
+</script>
+</body>
+</html>
